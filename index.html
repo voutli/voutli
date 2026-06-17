@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOUTLI — Edit Less. Create More.</title>
+  <meta name="description" content="VOUTLI automatically syncs your video clips to audio. Drop your files, hit export. No timeline. No learning curve." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================
+       TOKENS
+    ============================================ */
+    :root {
+      --gold: #C8A84B;
+      --gold-dim: #a88a38;
+      --black: #0A0A0A;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: #222222;
+      --text: #FFFFFF;
+      --text-muted: #999999;
+      --text-dim: #CCCCCC;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --nav-h: 64px;
+    }
+
+    /* ============================================
+       RESET
+    ============================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ============================================
+       NAVBAR
+    ============================================ */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 28px;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+    }
+
+    .nav-cta {
+      display: inline-block;
+      padding: 10px 24px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-cta:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    /* ============================================
+       HERO
+    ============================================ */
+    #hero {
+      padding: 96px 5% 80px;
+      max-width: 960px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 4px 14px;
+      margin-bottom: 28px;
+    }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(56px, 10vw, 112px);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      margin-bottom: 24px;
+    }
+
+    .hero-headline span {
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--text-dim);
+      max-width: 600px;
+      margin: 0 auto 40px;
+      line-height: 1.65;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 14px 32px;
+      background: var(--gold);
+      color: var(--black);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.03em;
+      transition: filter 0.15s;
+    }
+    .btn-primary:hover { filter: brightness(1.1); }
+
+    .btn-secondary {
+      display: inline-block;
+      padding: 14px 32px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.03em;
+      transition: background 0.15s, color 0.15s;
+    }
+    .btn-secondary:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    .hero-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      margin-bottom: 56px;
+    }
+
+    /* App screenshot placeholder */
+    .hero-screenshot {
+      width: 100%;
+      max-width: 800px;
+      aspect-ratio: 16/9;
+      margin: 0 auto;
+      border: 1px solid var(--gold);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+      color: var(--text-muted);
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .hero-screenshot .placeholder-icon {
+      font-size: 32px;
+      opacity: 0.3;
+    }
+
+    /* ============================================
+       DIVIDER
+    ============================================ */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0 5%;
+    }
+
+    /* ============================================
+       HOW IT WORKS
+    ============================================ */
+    #how {
+      padding: 96px 5%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 5vw, 56px);
+      letter-spacing: 0.03em;
+      color: var(--text);
+      margin-bottom: 56px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .step {
+      background: var(--surface);
+      padding: 40px 32px;
+      position: relative;
+    }
+
+    .step-num {
+      font-family: var(--font-display);
+      font-size: 72px;
+      color: var(--gold);
+      opacity: 0.18;
+      line-height: 1;
+      margin-bottom: 20px;
+      letter-spacing: 0.02em;
+    }
+
+    .step-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .step-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ============================================
+       FEATURES
+    ============================================ */
+    #features {
+      padding: 96px 5%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      padding: 36px 32px;
+      border-top: 2px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    .feature-card:hover {
+      border-top-color: var(--gold);
+    }
+
+    .feature-icon {
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+
+    .feature-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .feature-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ============================================
+       PRICING
+    ============================================ */
+    #pricing {
+      padding: 96px 5%;
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .pricing-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin-top: 56px;
+      text-align: left;
+    }
+
+    .pricing-card {
+      background: var(--surface);
+      padding: 40px 36px;
+    }
+
+    .pricing-card.featured {
+      border: 1px solid var(--gold);
+      position: relative;
+    }
+
+    .pricing-badge {
+      position: absolute;
+      top: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: var(--black);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      white-space: nowrap;
+    }
+
+    .pricing-plan {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .pricing-price {
+      font-family: var(--font-display);
+      font-size: 52px;
+      color: var(--text);
+      line-height: 1;
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
+    }
+
+    .pricing-cadence {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .pricing-features {
+      list-style: none;
+      margin-bottom: 32px;
+    }
+
+    .pricing-features li {
+      font-size: 14px;
+      color: var(--text-dim);
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pricing-features li::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .pricing-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 28px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ============================================
+       FOOTER
+    ============================================ */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-left {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-center {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-center a {
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: color 0.15s;
+    }
+    .footer-center a:hover { color: var(--gold); }
+
+    .footer-right {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-right a {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .footer-right a:hover { color: var(--gold); }
+
+    /* ============================================
+       RESPONSIVE
+    ============================================ */
+    @media (max-width: 768px) {
+      .steps { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .pricing-cards { grid-template-columns: 1fr; }
+      footer { flex-direction: column; text-align: center; }
+      .footer-center, .footer-right { justify-content: center; }
+    }
+
+    @media (max-width: 480px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .hero-buttons { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-secondary { width: 100%; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <nav>
+    <span class="nav-logo">VOUTLI</span>
+    <a href="#pricing" class="nav-cta">Get VOUTLI</a>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section id="hero">
+    <div class="hero-eyebrow">Windows Desktop App</div>
+    <h1 class="hero-headline">Edit Less.<br><span>Create More.</span></h1>
+    <p class="hero-sub">Drop your audio and video clips. VOUTLI automatically syncs cuts to the beat — no timeline, no learning curve, no wasted hours.</p>
+    <div class="hero-buttons">
+      <a href="https://dodo.pe/voutli" class="btn-primary">Get Monthly — $10.99/mo</a>
+      <a href="#pricing" class="btn-secondary">Get Lifetime — $99</a>
+    </div>
+    <p class="hero-note">Windows only &nbsp;·&nbsp; Instant download after purchase</p>
+    <div class="hero-screenshot">
+      <div class="placeholder-icon">▶</div>
+      <span>[APP SCREENSHOT — replace this div with &lt;img&gt; tag]</span>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section id="how">
+    <p class="section-label">How it works</p>
+    <h2 class="section-title">Three steps.<br>One export.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-title">Drop your audio</div>
+        <p class="step-desc">Load any .mp3 or .wav file. VOUTLI reads the rhythm and maps every beat automatically.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-title">Add your clips</div>
+        <p class="step-desc">Drag in your video footage. No trimming, no sequencing — just drop the files you want to use.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-title">Export and post</div>
+        <p class="step-desc">VOUTLI cuts the video to the audio and renders an export-ready file for YouTube, Reels, or TikTok.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ============ FEATURES ============ -->
+  <section id="features">
+    <p class="section-label">Features</p>
+    <h2 class="section-title">Built to move fast.</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">Auto-Sync Cuts</div>
+        <p class="feature-desc">Detects audio hits and cuts video to match — automatically, every time.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">↓</div>
+        <div class="feature-title">Drag & Drop Simple</div>
+        <p class="feature-desc">No timeline. No keyframes. No manual editing. Drop files and go.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">▶</div>
+        <div class="feature-title">Export Ready</div>
+        <p class="feature-desc">Output optimized for YouTube, Instagram Reels, and TikTok out of the box.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">◼</div>
+        <div class="feature-title">Desktop App</div>
+        <p class="feature-desc">Runs offline on Windows. No browser, no internet required after download.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">◈</div>
+        <div class="feature-title">Fast Rendering</div>
+        <p class="feature-desc">Processes and renders your video in seconds — not the minutes you'd waste elsewhere.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✦</div>
+        <div class="feature-title">No Learning Curve</div>
+        <p class="feature-desc">If you can drag a file, you can use VOUTLI. Open it and you're editing in under 60 seconds.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ============ PRICING ============ -->
+  <section id="pricing">
+    <p class="section-label">Pricing</p>
+    <h2 class="section-title">Simple pricing.<br>No surprises.</h2>
+    <div class="pricing-cards">
+
+      <!-- Monthly -->
+      <div class="pricing-card">
+        <p class="pricing-plan">Monthly</p>
+        <div class="pricing-price">$10.99</div>
+        <p class="pricing-cadence">per month</p>
+        <ul class="pricing-features">
+          <li>Full access to all features</li>
+          <li>Always the latest version</li>
+          <li>Cancel any time</li>
+        </ul>
+        <a href="https://dodo.pe/voutli" class="btn-primary" style="display:block;text-align:center;">Get Monthly</a>
+      </div>
+
+      <!-- Lifetime -->
+      <div class="pricing-card featured">
+        <div class="pricing-badge">Best Value</div>
+        <p class="pricing-plan">Lifetime</p>
+        <div class="pricing-price">$99</div>
+        <p class="pricing-cadence">one-time payment</p>
+        <ul class="pricing-features">
+          <li>Full access forever</li>
+          <li>Free updates included</li>
+          <li>Single device license</li>
+          <li>No recurring fees</li>
+        </ul>
+        <a href="#" class="btn-primary" style="display:block;text-align:center;" id="lifetime-btn">Get Lifetime</a>
+      </div>
+
+    </div>
+    <p class="pricing-note">Secure checkout powered by Dodo Payments</p>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="footer-left">
+      VOUTLI &copy; 2025 Eldridge Traiverse Chauke (twothirtxxn)
+    </div>
+    <div class="footer-center">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms</a>
+    </div>
+    <div class="footer-right">
+      <a href="https://instagram.com/twothirtxxn" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://twitter.com/voutliapp" target="_blank" rel="noopener">X</a>
+      <a href="https://youtube.com/@voutli" target="_blank" rel="noopener">YouTube</a>
+      <a href="mailto:voutliapp@gmail.com">Email</a>
+    </div>
+  </footer>
+
+</body>
+</html>
